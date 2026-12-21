@@ -1,0 +1,6 @@
+{
+  "name": "ŞantiyePro",
+  "description": "Birden fazla şantiyeyi görev, günlük rapor, ekip/puantaj, iş güvenliği, malzeme stok ve bütçe modülleriyle bulutta yöneten saha uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

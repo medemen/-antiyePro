@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile and preferences for an authenticated site manager or team member.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name shown on site records." },
+        "activeSiteId": { "type": "string", "description": "Optional last selected construction site ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Site": {
+      "title": "Site",
+      "description": "A construction site/project shared among bounded team members.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "clientName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLANNING", "ACTIVE", "PAUSED", "COMPLETED"] },
+        "totalBudget": { "type": "number" },
+        "progressPercent": { "type": "integer" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "inviteCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["name", "location", "clientName", "status", "totalBudget", "progressPercent", "ownerId", "memberUids", "inviteCode", "createdAt", "updatedAt"]
+    },
+    "SiteInvite": {
+      "title": "SiteInvite",
+      "description": "Short join code mapping to a site for secure member onboarding.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "siteName": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["siteId", "ownerId", "siteName", "active", "createdAt"]
+    },
+    "SiteTask": {
+      "title": "SiteTask",
+      "description": "Work schedule task belonging to a site.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "phase": { "type": "string" },
+        "assigneeName": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "status": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "BLOCKED", "DONE"] },
+        "progress": { "type": "integer" },
+        "dueDateText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteId", "ownerId", "memberUids", "title", "description", "phase", "assigneeName", "priority", "status", "progress", "dueDateText", "createdAt", "updatedAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily site report with weather, headcount, summary, and notes.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "dateKey": { "type": "string" },
+        "weather": { "type": "string", "enum": ["SUNNY", "CLOUDY", "RAINY", "WINDY"] },
+        "workerCount": { "type": "integer" },
+        "summary": { "type": "string" },
+        "notes": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteId", "ownerId", "memberUids", "dateKey", "weather", "workerCount", "summary", "notes", "authorName", "authorId", "createdAt", "updatedAt"]
+    },
+    "SafetyIssue": {
+      "title": "SafetyIssue",
+      "description": "HSE safety hazard or punch-list defect entry.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "zone": { "type": "string" },
+        "category": { "type": "string", "enum": ["SAFETY", "DEFECT", "QUALITY"] },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "description": { "type": "string" },
+        "reportedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteId", "ownerId", "memberUids", "title", "zone", "category", "severity", "status", "description", "reportedByName", "createdAt", "updatedAt"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "Crew worker assigned to a site.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string" },
+        "trade": { "type": "string" },
+        "dailyRate": { "type": "number" },
+        "phone": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteId", "ownerId", "memberUids", "fullName", "role", "trade", "dailyRate", "phone", "active", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance entry for a worker.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "workerId": { "type": "string" },
+        "workerName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "HALF_DAY", "ABSENT", "LEAVE"] },
+        "dailyWage": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteId", "ownerId", "memberUids", "workerId", "workerName", "dateKey", "status", "dailyWage", "note", "createdAt", "updatedAt"]
+    },
+    "MaterialItem": {
+      "title": "MaterialItem",
+      "description": "Site material and stock inventory item.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "quantity": { "type": "number" },
+        "minThreshold": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "lastMovementNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteId", "ownerId", "memberUids", "name", "category", "unit", "quantity", "minThreshold", "unitCost", "lastMovementNote", "createdAt", "updatedAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Site budget expense entry.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["MATERIAL", "LABOR", "EQUIPMENT", "SUBCONTRACTOR", "OTHER"] },
+        "amount": { "type": "number" },
+        "dateKey": { "type": "string" },
+        "vendor": { "type": "string" },
+        "note": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteId", "ownerId", "memberUids", "title", "category", "amount", "dateKey", "vendor", "note", "recordedByName", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and active site preference."
+    },
+    "/sites/{siteId}": {
+      "schema": { "$ref": "#/entities/Site" },
+      "description": "Shared construction site root document with bounded memberUids."
+    },
+    "/site_invites/{code}": {
+      "schema": { "$ref": "#/entities/SiteInvite" },
+      "description": "Invite code lookup document for joining a site."
+    },
+    "/sites/{siteId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/SiteTask" },
+      "description": "Tasks and work program items for a site."
+    },
+    "/sites/{siteId}/daily_logs/{logId}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily field reports and notes for a site."
+    },
+    "/sites/{siteId}/safety_issues/{issueId}": {
+      "schema": { "$ref": "#/entities/SafetyIssue" },
+      "description": "HSE safety issues and punch-list defects."
+    },
+    "/sites/{siteId}/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/Worker" },
+      "description": "Workers assigned to the site crew."
+    },
+    "/sites/{siteId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily worker attendance records."
+    },
+    "/sites/{siteId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/MaterialItem" },
+      "description": "Material stock items and thresholds."
+    },
+    "/sites/{siteId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Budget expense entries."
+    }
+  }
+}
