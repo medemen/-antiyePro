@@ -20,7 +20,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.Air
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Delete
@@ -76,6 +78,7 @@ import com.example.ui.theme.CrimsonError700
 import com.example.ui.theme.EmeraldSuccess700
 import com.example.ui.theme.InfoBlue100
 import com.example.ui.theme.InfoBlue700
+import com.example.ui.theme.SafetyOrange100
 import com.example.ui.theme.SafetyOrange700
 import com.example.ui.theme.SlateBorder
 import com.example.ui.theme.SlateDivider
@@ -97,7 +100,9 @@ fun FieldScreen(
     onDeleteLog: (String) -> Unit,
     onSaveIssue: (editingId: String?, title: String, zone: String, category: IssueCategory, severity: IssueSeverity, status: IssueStatus, description: String) -> Unit,
     onUpdateIssueStatus: (String, IssueStatus) -> Unit,
-    onDeleteIssue: (String) -> Unit
+    onDeleteIssue: (String) -> Unit,
+    onOpenAiDailyLog: () -> Unit = {},
+    onOpenAiPhotoSafety: () -> Unit = {}
 ) {
     var editingLog by remember { mutableStateOf<DailyLog?>(null) }
     var editingIssue by remember { mutableStateOf<SafetyIssue?>(null) }
@@ -132,6 +137,45 @@ fun FieldScreen(
                 }
             }
         }
+
+        // Contextual AI Shortcut
+        Surface(
+            onClick = { if (activeSubTab == 0) onOpenAiDailyLog() else onOpenAiPhotoSafety() },
+            color = SafetyOrange100,
+            shape = RoundedCornerShape(10.dp),
+            border = BorderStroke(1.dp, SafetyOrange700.copy(alpha = 0.4f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .testTag(if (activeSubTab == 0) "field_ai_log_button" else "field_ai_photo_button")
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = if (activeSubTab == 0) Icons.Default.AutoAwesome else Icons.Default.AddPhotoAlternate,
+                    contentDescription = if (activeSubTab == 0) "AI Rapor Taslağı" else "Fotoğraftan İSG Analizi",
+                    tint = SafetyOrange700,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = if (activeSubTab == 0) "AI Rapor Taslağı Oluştur" else "Fotoğraftan İSG Analizi",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = SlateNavy900,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = "Aç",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = SafetyOrange700,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(6.dp))
 
         if (activeSubTab == 0) {
             when (dailyLogsState) {

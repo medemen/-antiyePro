@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
@@ -66,6 +67,7 @@ import com.example.ui.components.taskPriorityColors
 import com.example.ui.components.taskStatusColors
 import com.example.ui.theme.CrimsonError700
 import com.example.ui.theme.EmeraldSuccess700
+import com.example.ui.theme.SafetyOrange100
 import com.example.ui.theme.SafetyOrange700
 import com.example.ui.theme.SlateBorder
 import com.example.ui.theme.SlateGray600
@@ -91,7 +93,8 @@ fun TasksScreen(
         dueDateText: String
     ) -> Unit,
     onQuickStatusChange: (SiteTask, TaskStatus) -> Unit,
-    onDeleteTask: (String) -> Unit
+    onDeleteTask: (String) -> Unit,
+    onOpenAiExtractTasks: () -> Unit = {}
 ) {
     var statusFilter by remember { mutableStateOf<TaskStatus?>(null) }
     var editingTask by remember { mutableStateOf<SiteTask?>(null) }
@@ -130,6 +133,45 @@ fun TasksScreen(
                 )
             }
         }
+
+        // AI Task Extraction Shortcut
+        Surface(
+            onClick = onOpenAiExtractTasks,
+            color = SafetyOrange100,
+            shape = RoundedCornerShape(10.dp),
+            border = BorderStroke(1.dp, SafetyOrange700.copy(alpha = 0.4f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .testTag("tasks_ai_extract_button")
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.AutoAwesome,
+                    contentDescription = "AI ile görev çıkar",
+                    tint = SafetyOrange700,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = "Metinden AI ile Görev Çıkar",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = SlateNavy900,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = "Aç",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = SafetyOrange700,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(6.dp))
 
         when (tasksState) {
             UiState.Loading -> LoadingStateBox("Görevler yükleniyor...")

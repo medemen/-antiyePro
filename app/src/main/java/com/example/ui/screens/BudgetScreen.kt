@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
@@ -65,6 +66,7 @@ import com.example.ui.theme.CrimsonError100
 import com.example.ui.theme.CrimsonError700
 import com.example.ui.theme.EmeraldSuccess700
 import com.example.ui.theme.InfoBlue700
+import com.example.ui.theme.SafetyOrange100
 import com.example.ui.theme.SafetyOrange700
 import com.example.ui.theme.SlateBorder
 import com.example.ui.theme.SlateDivider
@@ -80,7 +82,8 @@ fun BudgetScreen(
     onDismissAddDialog: () -> Unit,
     onOpenAddDialog: () -> Unit,
     onSaveExpense: (editingId: String?, title: String, category: ExpenseCategory, amount: Double, dateKey: String, vendor: String, note: String) -> Unit,
-    onDeleteExpense: (String) -> Unit
+    onDeleteExpense: (String) -> Unit,
+    onOpenAiBudgetRisk: () -> Unit = {}
 ) {
     var categoryFilter by remember { mutableStateOf<ExpenseCategory?>(null) }
     var editingExpense by remember { mutableStateOf<ExpenseRecord?>(null) }
@@ -165,6 +168,44 @@ fun BudgetScreen(
                                     )
                                 }
                             }
+                        }
+                    }
+                }
+
+                item {
+                    Surface(
+                        onClick = onOpenAiBudgetRisk,
+                        color = SafetyOrange100,
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, SafetyOrange700.copy(alpha = 0.4f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("budget_ai_risk_button")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.AutoAwesome,
+                                contentDescription = "AI Bütçe ve Stok Yorumu",
+                                tint = SafetyOrange700,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(
+                                text = "AI Bütçe & Stok Yorumu",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = SlateNavy900,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                text = "Analiz Et",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = SafetyOrange700,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }

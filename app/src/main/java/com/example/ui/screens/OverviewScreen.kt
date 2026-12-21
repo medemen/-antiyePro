@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Construction
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.GroupAdd
@@ -83,7 +84,8 @@ fun OverviewScreen(
     onNavigateToField: () -> Unit,
     onNavigateToResources: () -> Unit,
     onNavigateToBudget: () -> Unit,
-    onOpenTeam: () -> Unit
+    onOpenTeam: () -> Unit,
+    onOpenAiRisk: () -> Unit = {}
 ) {
     if (site == null) {
         Column(
@@ -274,6 +276,57 @@ fun OverviewScreen(
                             )
                         }
                     }
+                }
+            }
+        }
+
+        // AI Risk Analysis Shortcut
+        item {
+            Surface(
+                onClick = onOpenAiRisk,
+                color = SlateNavy900,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("overview_ai_risk_button")
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .background(SafetyOrange700, RoundedCornerShape(10.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = "AI Risk Analizi",
+                            tint = Color.White,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "AI Risk Analizi",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "Bütçe, kritik stok, geciken görev ve İSG özeti al",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.85f)
+                        )
+                    }
+                    Text(
+                        text = "Başlat",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = SafetyOrange600,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
         }
